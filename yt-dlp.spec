@@ -87,7 +87,8 @@ make DESTDIR=%{buildroot} README.txt yt-dlp.1 completion-bash completion-zsh com
 %files -f %{pyproject_files}
 %{_bindir}/%{name}
 %{_mandir}/man1/%{name}.1*
-%doc README.md LICENSE
+%doc README.md
+%license LICENSE
 %{_docdir}/yt_dlp/*
 
 %files bash-completion
