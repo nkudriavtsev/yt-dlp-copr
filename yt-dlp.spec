@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Unlicense OR MIT
 
 Name:           yt-dlp
-Version:        2021.10.09
+Version:        2021.10.10
 Release:        1%{?dist}
 Summary:        A command-line program to download videos from online video platforms
 
@@ -63,8 +63,6 @@ Fish command line completion support for %{name}.
 
 %prep
 %autosetup
-# See https://github.com/yt-dlp/yt-dlp/commit/5e1dba8ed6a8974405ed038cb1ed7a82cdfaca4b#commitcomment-57761990
-rm yt_dlp/extractor/trovolive.py
 
 %generate_buildrequires
 %pyproject_buildrequires -t
@@ -101,5 +99,9 @@ make DESTDIR=%{buildroot} README.txt yt-dlp.1 completion-bash completion-zsh com
 %{_datadir}/fish/vendor_completions.d/%{name}.fish
 
 %changelog
+* Sun Oct 10 2021 Maxwell G <gotmax@e.email> - 2021.10.10-1
+- Mark LICENSE with %%license instead of %%doc
+- Update to 2021.10.10
+
 * Sat Oct 9 2021 Maxwell G <gotmax@e.email> - 2021.10.09-1
 - Initial package
