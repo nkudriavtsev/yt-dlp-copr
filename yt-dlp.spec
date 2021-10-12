@@ -13,7 +13,7 @@ Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
 BuildArch:      noarch
 BuildRequires:  python3-devel
 # Needed for %%check
-BuildRequires:  python3-pytest
+BuildRequires:  python3dist(pytest)
 # Needed for docs
 BuildRequires:  pandoc
 BuildRequires:  make
@@ -21,9 +21,9 @@ BuildRequires:  make
 # Based on https://github.com/yt-dlp/yt-dlp#dependencies
 # The commented out lines are available in RPMFusion. I left them here for
 # reference, but they may not be included, according to the Fedora Packaging Guidelines.
+
 #Recommends: ffmpeg ffprobe
-Suggests:       python3-keyring
-Suggests:       AtomicParsley
+Suggests:       python3dist(keyring)
 #Suggests:      rtmpdump
 #Suggests:      (mplayer or mpv)
 
@@ -72,7 +72,7 @@ find -type f ! -executable -name '*.py' -print -exec sed -i -e '1{\@^#!.*@d}' '{
 
 %build
 # Docs and shell completions
-make DESTDIR=%{buildroot} README.txt yt-dlp.1 completion-bash completion-zsh completion-fish
+make README.txt yt-dlp.1 completion-bash completion-zsh completion-fish
 
 # Docs and shell completions are also included in the wheel.
 %pyproject_wheel
@@ -106,6 +106,8 @@ make DESTDIR=%{buildroot} README.txt yt-dlp.1 completion-bash completion-zsh com
 - Mark LICENSE with %%license instead of %%doc
 - Update to 2021.10.10
 - Fix non-executable-script rpmlint error
+- Use `python3dist(NAME)` for dependencies
+- Fix rpm-buildroot-usage rpmlint error
 
 * Sat Oct 9 2021 Maxwell G <gotmax@e.email> - 2021.10.09-1
 - Initial package
