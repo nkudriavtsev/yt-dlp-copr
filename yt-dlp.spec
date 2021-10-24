@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Unlicense OR MIT
 
 Name:           yt-dlp
-Version:        2021.10.10
+Version:        2021.10.22
 Release:        1%{?dist}
 Summary:        A command-line program to download videos from online video platforms
 
@@ -102,6 +102,9 @@ make README.txt yt-dlp.1 completion-bash completion-zsh completion-fish
 %{_datadir}/fish/vendor_completions.d/%{name}.fish
 
 %changelog
+* Sat Oct 23 2021 Maxwell G <gotmax@e.email> - 2021.10.22-1
+- Update to 2021.10.22
+
 * Sun Oct 10 2021 Maxwell G <gotmax@e.email> - 2021.10.10-1
 - Mark LICENSE with %%license instead of %%doc
 - Update to 2021.10.10
