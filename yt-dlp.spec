@@ -1,9 +1,11 @@
 # SPDX-FileCopyrightText: 2021 Maxwell G (@gotmax23)
 # SPDX-License-Identifier: Unlicense OR MIT
 
+%bcond_without tests
+
 Name:           yt-dlp
 Version:        2021.10.22
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A command-line program to download videos from online video platforms
 
 License:        Unlicense
@@ -12,20 +14,15 @@ Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
 
 BuildArch:      noarch
 BuildRequires:  python3-devel
+%if %{with tests}
 # Needed for %%check
 BuildRequires:  python3dist(pytest)
+%endif
 # Needed for docs
 BuildRequires:  pandoc
 BuildRequires:  make
 
-# Based on https://github.com/yt-dlp/yt-dlp#dependencies
-# The commented out lines are available in RPMFusion. I left them here for
-# reference, but they may not be included, according to the Fedora Packaging Guidelines.
-
-#Recommends: ffmpeg ffprobe
 Suggests:       python3dist(keyring)
-#Suggests:      rtmpdump
-#Suggests:      (mplayer or mpv)
 
 %global _description %{expand:
 yt-dlp is a command-line program to download videos from many different online
@@ -37,6 +34,7 @@ additional features and fixes.}
 %package bash-completion
 Summary:        Bash completion for %{name}
 Requires:       %{name} = %{version}
+Requires:       bash-completion
 Supplements:    (%{name} and bash-completion)
 BuildArch:      noarch
 
@@ -46,6 +44,7 @@ Bash command line completion support for %{name}.
 %package zsh-completion
 Summary:        Zsh completion for %{name}
 Requires:       %{name} = %{version}
+Requires:       zsh
 Supplements:    (%{name} and zsh)
 BuildArch:      noarch
 
@@ -55,6 +54,7 @@ Zsh command line completion support for %{name}.
 %package fish-completion
 Summary:        Fish completion for %{name}
 Requires:       %{name} = %{version}
+Requires:       fish
 Supplements:    (%{name} and fish)
 BuildArch:      noarch
 
@@ -68,11 +68,11 @@ Fish command line completion support for %{name}.
 find -type f ! -executable -name '*.py' -print -exec sed -i -e '1{\@^#!.*@d}' '{}' +
 
 %generate_buildrequires
-%pyproject_buildrequires -t
+%pyproject_buildrequires -r
 
 %build
 # Docs and shell completions
-make README.txt yt-dlp.1 completion-bash completion-zsh completion-fish
+make yt-dlp.1 completion-bash completion-zsh completion-fish
 
 # Docs and shell completions are also included in the wheel.
 %pyproject_wheel
@@ -82,15 +82,16 @@ make README.txt yt-dlp.1 completion-bash completion-zsh completion-fish
 %pyproject_save_files yt_dlp
 
 %check
+%if %{with tests}
 # See https://github.com/yt-dlp/yt-dlp/blob/master/devscripts/run_tests.sh
 %pytest -k "not download"
+%endif
 
 %files -f %{pyproject_files}
 %{_bindir}/%{name}
 %{_mandir}/man1/%{name}.1*
 %doc README.md
 %license LICENSE
-%{_docdir}/yt_dlp/*
 
 %files bash-completion
 %{_datadir}/bash-completion/completions/%{name}
@@ -102,6 +103,11 @@ make README.txt yt-dlp.1 completion-bash completion-zsh completion-fish
 %{_datadir}/fish/vendor_completions.d/%{name}.fish
 
 %changelog
+* Tue Nov 9 2021 Maxwell G <gotmax@e.email> - 2021.10.22-2
+- Skip installing unnecessary tox dependencies
+- Fix shell-completion subpackages
+- Only package README.md; don't generate extra README.txt
+
 * Sat Oct 23 2021 Maxwell G <gotmax@e.email> - 2021.10.22-1
 - Update to 2021.10.22
 
