@@ -1,6 +1,3 @@
-# SPDX-FileCopyrightText: 2021 Maxwell G (@gotmax23)
-# SPDX-License-Identifier: Unlicense OR MIT
-
 %bcond_without tests
 
 Name:           yt-dlp
