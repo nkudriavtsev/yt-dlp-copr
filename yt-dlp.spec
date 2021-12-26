@@ -1,7 +1,7 @@
 %bcond_without tests
 
 Name:           yt-dlp
-Version:        2021.12.01
+Version:        2021.12.25
 Release:        1%{?dist}
 Summary:        A command-line program to download videos from online video platforms
 
@@ -10,14 +10,21 @@ URL:            https://github.com/%{name}/%{name}
 Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
 
 BuildArch:      noarch
+
 BuildRequires:  python3-devel
+
 %if %{with tests}
 # Needed for %%check
 BuildRequires:  python3dist(pytest)
 %endif
+
 # Needed for docs
 BuildRequires:  pandoc
 BuildRequires:  make
+
+Requires:       (%{name}-bash-completion if bash-completion)
+Requires:       (%{name}-zsh-completion if zsh)
+Requires:       (%{name}-fish-completion if fish)
 
 Suggests:       python3dist(keyring)
 
@@ -32,7 +39,9 @@ additional features and fixes.}
 Summary:        Bash completion for %{name}
 Requires:       %{name} = %{version}
 Requires:       bash-completion
-Supplements:    (%{name} and bash-completion)
+# This no longer works properly due to https://fedoraproject.org/wiki/Changes/ExcludeFromWeakAutodetect.
+# This was replaced with the boolean `Requires` above.
+# Supplements:    (%%{name} and bash-completion)
 BuildArch:      noarch
 
 %description bash-completion
@@ -42,7 +51,9 @@ Bash command line completion support for %{name}.
 Summary:        Zsh completion for %{name}
 Requires:       %{name} = %{version}
 Requires:       zsh
-Supplements:    (%{name} and zsh)
+# This no longer works properly due to https://fedoraproject.org/wiki/Changes/ExcludeFromWeakAutodetect.
+# This was replaced with the boolean `Requires` above.
+#Supplements:    (%%{name} and zsh)
 BuildArch:      noarch
 
 %description zsh-completion
@@ -52,7 +63,9 @@ Zsh command line completion support for %{name}.
 Summary:        Fish completion for %{name}
 Requires:       %{name} = %{version}
 Requires:       fish
-Supplements:    (%{name} and fish)
+# This no longer works properly due to https://fedoraproject.org/wiki/Changes/ExcludeFromWeakAutodetect.
+# This was replaced with the boolean `Requires` above.
+# Supplements:    (%%{name} and fish)
 BuildArch:      noarch
 
 %description fish-completion
@@ -100,6 +113,9 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 %{_datadir}/fish/vendor_completions.d/%{name}.fish
 
 %changelog
+* Sun Dec 26 2021 Maxwell G <gotmax@e.email> - 2021.12.25-1
+- Update to 2021.12.25.
+
 * Wed Dec 01 2021 Maxwell G <gotmax@e.email> - 2021.12.01-1
 - Update to 2021.12.01.
 
