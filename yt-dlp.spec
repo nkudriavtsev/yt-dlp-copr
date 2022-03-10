@@ -2,7 +2,7 @@
 
 Name:           yt-dlp
 Version:        2022.02.04
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A command-line program to download videos from online video platforms
 
 License:        Unlicense
@@ -22,9 +22,8 @@ BuildRequires:  python3dist(pytest)
 BuildRequires:  pandoc
 BuildRequires:  make
 
-Requires:       (%{name}-bash-completion if bash-completion)
-Requires:       (%{name}-zsh-completion if zsh)
-Requires:       (%{name}-fish-completion if fish)
+# ffmpeg-free is now available in Fedora.
+Recommends:     /usr/bin/ffmpeg /usr/bin/ffprobe
 
 Suggests:       python3dist(keyring)
 
@@ -39,9 +38,7 @@ additional features and fixes.}
 Summary:        Bash completion for %{name}
 Requires:       %{name} = %{version}
 Requires:       bash-completion
-# This no longer works properly due to https://fedoraproject.org/wiki/Changes/ExcludeFromWeakAutodetect.
-# This was replaced with the boolean `Requires` above.
-# Supplements:    (%%{name} and bash-completion)
+Supplements:    (%{name} and bash-completion)
 BuildArch:      noarch
 
 %description bash-completion
@@ -51,9 +48,7 @@ Bash command line completion support for %{name}.
 Summary:        Zsh completion for %{name}
 Requires:       %{name} = %{version}
 Requires:       zsh
-# This no longer works properly due to https://fedoraproject.org/wiki/Changes/ExcludeFromWeakAutodetect.
-# This was replaced with the boolean `Requires` above.
-#Supplements:    (%%{name} and zsh)
+Supplements:    (%{name} and zsh)
 BuildArch:      noarch
 
 %description zsh-completion
@@ -63,9 +58,7 @@ Zsh command line completion support for %{name}.
 Summary:        Fish completion for %{name}
 Requires:       %{name} = %{version}
 Requires:       fish
-# This no longer works properly due to https://fedoraproject.org/wiki/Changes/ExcludeFromWeakAutodetect.
-# This was replaced with the boolean `Requires` above.
-# Supplements:    (%%{name} and fish)
+Supplements:    (%{name} and fish)
 BuildArch:      noarch
 
 %description fish-completion
@@ -113,6 +106,10 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 %{_datadir}/fish/vendor_completions.d/%{name}.fish
 
 %changelog
+* Mon Mar 07 2022 Maxwell G <gotmax@e.email> - 2022.02.04-2
+- Add weak dependency on ffmpeg and ffprobe.
+- Make shell-completion subpackages optional again.
+
 * Fri Feb 04 2022 Maxwell G <gotmax@e.email> - 2022.2.4-1
 - Update to 2022.2.4. Fixes rhbz#2050497.
 
