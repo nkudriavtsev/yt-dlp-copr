@@ -1,8 +1,8 @@
 %bcond_without tests
 
 Name:           yt-dlp
-Version:        2022.02.04
-Release:        2%{?dist}
+Version:        2022.03.08.1
+Release:        1%{?dist}
 Summary:        A command-line program to download videos from online video platforms
 
 License:        Unlicense
@@ -106,6 +106,12 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 %{_datadir}/fish/vendor_completions.d/%{name}.fish
 
 %changelog
+* Thu Mar 10 2022 Maxwell G <gotmax@e.email> - 2022.03.08.1-1
+- Update to 2022.03.08.1. Fixes rhbz#2061973.
+
+* Thu Mar 10 2022 Maxwell G <gotmax@e.email> - 2022.3.8.1-1
+- Update to 2022.3.8.1. Fixes rhbz#2061973.
+
 * Mon Mar 07 2022 Maxwell G <gotmax@e.email> - 2022.02.04-2
 - Add weak dependency on ffmpeg and ffprobe.
 - Make shell-completion subpackages optional again.
