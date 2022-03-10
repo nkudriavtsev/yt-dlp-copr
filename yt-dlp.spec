@@ -109,9 +109,6 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 * Thu Mar 10 2022 Maxwell G <gotmax@e.email> - 2022.03.08.1-1
 - Update to 2022.03.08.1. Fixes rhbz#2061973.
 
-* Thu Mar 10 2022 Maxwell G <gotmax@e.email> - 2022.3.8.1-1
-- Update to 2022.3.8.1. Fixes rhbz#2061973.
-
 * Mon Mar 07 2022 Maxwell G <gotmax@e.email> - 2022.02.04-2
 - Add weak dependency on ffmpeg and ffprobe.
 - Make shell-completion subpackages optional again.
