@@ -2,7 +2,7 @@
 
 Name:           yt-dlp
 Version:        2022.03.08.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A command-line program to download videos from online video platforms
 
 License:        Unlicense
@@ -22,8 +22,10 @@ BuildRequires:  python3dist(pytest)
 BuildRequires:  pandoc
 BuildRequires:  make
 
+%if 0%{?fedora} >= 36
 # ffmpeg-free is now available in Fedora.
 Recommends:     /usr/bin/ffmpeg /usr/bin/ffprobe
+%endif
 
 Suggests:       python3dist(keyring)
 
@@ -106,6 +108,9 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 %{_datadir}/fish/vendor_completions.d/%{name}.fish
 
 %changelog
+* Sat Mar 12 2022 Artem Polishchuk <ego.cordatus@gmail.com> - 2022.03.08.1-2
+- build: Make ffmpeg and ffprobe conditional deps for >= f36 only
+
 * Thu Mar 10 2022 Maxwell G <gotmax@e.email> - 2022.03.08.1-1
 - Update to 2022.03.08.1. Fixes rhbz#2061973.
 
