@@ -1,8 +1,8 @@
 %bcond_without tests
 
 Name:           yt-dlp
-Version:        2022.03.08.1
-Release:        2%{?dist}
+Version:        2022.04.08
+Release:        1%{?dist}
 Summary:        A command-line program to download videos from online video platforms
 
 License:        Unlicense
@@ -108,6 +108,9 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 %{_datadir}/fish/vendor_completions.d/%{name}.fish
 
 %changelog
+* Fri Apr 08 2022 Maxwell G <gotmax@e.email> - 2022.04.08-1
+- Update to 2022.04.08. Fixes rhbz#2073359.
+
 * Sat Mar 12 2022 Artem Polishchuk <ego.cordatus@gmail.com> - 2022.03.08.1-2
 - build: Make ffmpeg and ffprobe conditional deps for >= f36 only
 
