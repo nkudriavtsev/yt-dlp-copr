@@ -2,7 +2,7 @@
 
 Name:           yt-dlp
 Version:        2022.06.29
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A command-line program to download videos from online video platforms
 
 License:        Unlicense
@@ -38,30 +38,27 @@ additional features and fixes.}
 
 %package bash-completion
 Summary:        Bash completion for %{name}
-Requires:       %{name} = %{version}
+Requires:       %{name} = %{version}-%{release}
 Requires:       bash-completion
 Supplements:    (%{name} and bash-completion)
-BuildArch:      noarch
 
 %description bash-completion
 Bash command line completion support for %{name}.
 
 %package zsh-completion
 Summary:        Zsh completion for %{name}
-Requires:       %{name} = %{version}
+Requires:       %{name} = %{version}-%{release}
 Requires:       zsh
 Supplements:    (%{name} and zsh)
-BuildArch:      noarch
 
 %description zsh-completion
 Zsh command line completion support for %{name}.
 
 %package fish-completion
 Summary:        Fish completion for %{name}
-Requires:       %{name} = %{version}
+Requires:       %{name} = %{version}-%{release}
 Requires:       fish
 Supplements:    (%{name} and fish)
-BuildArch:      noarch
 
 %description fish-completion
 Fish command line completion support for %{name}.
@@ -69,7 +66,6 @@ Fish command line completion support for %{name}.
 %prep
 %autosetup
 
-# See https://github.com/yt-dlp/yt-dlp/commit/5e1dba8ed6a8974405ed038cb1ed7a82cdfaca4b#commitcomment-57786462
 find -type f ! -executable -name '*.py' -print -exec sed -i -e '1{\@^#!.*@d}' '{}' +
 
 %generate_buildrequires
@@ -108,6 +104,9 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 %{_datadir}/fish/vendor_completions.d/%{name}.fish
 
 %changelog
+* Mon Jul 04 2022 Maxwell G <gotmax@e.email> - 2022.06.29-2
+- Fix shell completions subpackages
+
 * Mon Jul 04 2022 Maxwell G <gotmax@e.email> - 2022.06.29-1
 - Update to 2022.06.29. Fixes rhbz#2102238.
 
