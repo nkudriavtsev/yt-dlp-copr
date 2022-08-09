@@ -7,13 +7,8 @@
 %bcond_without tests
 
 Name:           yt-dlp
-<<<<<<< HEAD
-Version:        2022.06.29
-Release:        3%{?dist}
-=======
 Version:        2022.08.08
 Release:        1%{?dist}
->>>>>>> 8c21f99 (Update to 2022.08.08.)
 Summary:        A command-line program to download videos from online video platforms
 
 License:        Unlicense
