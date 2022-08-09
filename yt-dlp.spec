@@ -1,3 +1,9 @@
+# This specfile is licensed under:
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: Fedora Project Authors
+# SPDX-FileCopyrightText: 2022 Maxwell G <gotmax@e.email>
+# See %%{name}.spec.license for the full license text.
+
 %bcond_without tests
 
 Name:           yt-dlp
