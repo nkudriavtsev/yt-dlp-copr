@@ -23,7 +23,7 @@ BuildRequires:  python3-devel
 
 %if %{with tests}
 # Needed for %%check
-BuildRequires:  python3dist(pytest)
+BuildRequires:  %{py3_dist pytest}
 %endif
 
 # Needed for docs
