@@ -13,7 +13,9 @@ Summary:        A command-line program to download videos from online video plat
 
 License:        Unlicense
 URL:            https://github.com/%{name}/%{name}
-Source0:        %{url}/archive/%{version}/%{name}-%{version}.tar.gz
+Source:         %{url}/archive/%{version}/%{name}-%{version}.tar.gz
+# License of the specfile
+Source:         yt-dlp.spec.license
 
 BuildArch:      noarch
 
