@@ -7,8 +7,13 @@
 %bcond_without tests
 
 Name:           yt-dlp
+<<<<<<< HEAD
 Version:        2022.06.29
 Release:        3%{?dist}
+=======
+Version:        2022.08.08
+Release:        1%{?dist}
+>>>>>>> 8c21f99 (Update to 2022.08.08.)
 Summary:        A command-line program to download videos from online video platforms
 
 License:        Unlicense
@@ -112,6 +117,9 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 %{_datadir}/fish/vendor_completions.d/%{name}.fish
 
 %changelog
+* Tue Aug 09 2022 Maxwell G <gotmax@e.email> - 2022.08.08-1
+- Update to 2022.08.08.
+
 * Sat Jul 23 2022 Fedora Release Engineering <releng@fedoraproject.org> - 2022.06.29-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
 
