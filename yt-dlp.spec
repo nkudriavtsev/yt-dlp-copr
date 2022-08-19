@@ -113,7 +113,7 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 
 %changelog
 * Fri Aug 19 2022 Maxwell G <gotmax@e.email> - 2022.08.19-1
-- Update to 2022.08.19. Fixes rhbz#2047894.
+- Update to 2022.08.19. Fixes rhbz#2118224.
 
 * Tue Aug 09 2022 Maxwell G <gotmax@e.email> - 2022.08.08-1
 - Update to 2022.08.08.
