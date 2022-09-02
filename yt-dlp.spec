@@ -7,7 +7,7 @@
 %bcond_without tests
 
 Name:           yt-dlp
-Version:        2022.08.19
+Version:        2022.09.01
 Release:        1%{?dist}
 Summary:        A command-line program to download videos from online video platforms
 
@@ -112,6 +112,9 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 %{_datadir}/fish/vendor_completions.d/%{name}.fish
 
 %changelog
+* Fri Sep 02 2022 Maxwell G <gotmax@e.email> - 2022.09.01-1
+- Update to 2022.09.01. Fixes rhbz#2123442.
+
 * Fri Aug 19 2022 Maxwell G <gotmax@e.email> - 2022.08.19-1
 - Update to 2022.08.19. Fixes rhbz#2118224.
 
