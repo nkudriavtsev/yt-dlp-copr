@@ -103,13 +103,13 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 %license LICENSE
 
 %files bash-completion
-%{_datadir}/bash-completion/completions/%{name}
+%{bash_completions_dir}/%{name}
 
 %files zsh-completion
-%{_datadir}/zsh/site-functions/_%{name}
+%{zsh_completions_dir}/_%{name}
 
 %files fish-completion
-%{_datadir}/fish/vendor_completions.d/%{name}.fish
+%{fish_completions_dir}/%{name}.fish
 
 %changelog
 * Mon Nov 14 2022 Maxwell G <gotmax@e.email> - 2022.11.11-1
