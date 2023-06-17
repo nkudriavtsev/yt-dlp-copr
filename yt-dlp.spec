@@ -30,10 +30,9 @@ BuildRequires:  %{py3_dist pytest}
 BuildRequires:  pandoc
 BuildRequires:  make
 
-%if 0%{?fedora} >= 36
 # ffmpeg-free is now available in Fedora.
-Recommends:     /usr/bin/ffmpeg /usr/bin/ffprobe
-%endif
+Recommends:     /usr/bin/ffmpeg
+Recommends:     /usr/bin/ffprobe
 
 Suggests:       python3dist(keyring)
 
