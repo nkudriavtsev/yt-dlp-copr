@@ -7,7 +7,7 @@
 %bcond_without tests
 
 Name:           yt-dlp
-Version:        2023.10.07
+Version:        2023.12.30
 Release:        1%{?dist}
 Summary:        A command-line program to download videos from online video platforms
 
@@ -111,6 +111,9 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 %{fish_completions_dir}/%{name}.fish
 
 %changelog
+* sat Jan 13 2024 Geraldo Simião <geraldosimiao@fedoraproject.org> - 2023.12.30-1
+- Update to 2023.12.30.
+
 * Wed Oct 11 2023 Marcus Müller <marcus_fedora@baseband.digital> - 2023.10.07-1
 - Update to 2023.10.07.
 - Fixes rhbz#2243274
