@@ -32,6 +32,9 @@ BuildRequires:  %{py3_dist pytest}
 # Needed for docs
 BuildRequires:  pandoc
 BuildRequires:  make
+Obsoletes:          youtube-dl <= 2023.08.04
+Provides:           youtube-dl = 2023.08.04
+Conflicts:          youtube-dl
 
 # ffmpeg-free is now available in Fedora.
 Recommends:     /usr/bin/ffmpeg
@@ -100,6 +103,9 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 # See https://github.com/yt-dlp/yt-dlp/blob/master/devscripts/run_tests.sh
 %pytest -k "not download"
 %endif
+
+%post
+ln -s /usr/bin/yt-dlp /usr/bin/youtube-dl
 
 %files -f %{pyproject_files}
 %{_bindir}/%{name}
