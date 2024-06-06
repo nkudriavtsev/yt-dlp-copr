@@ -106,6 +106,8 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 
 %post
 ln -s /usr/bin/yt-dlp /usr/bin/youtube-dl
+%postun
+rm -f /usr/bin/youtube-dl
 
 %files -f %{pyproject_files}
 %{_bindir}/%{name}
