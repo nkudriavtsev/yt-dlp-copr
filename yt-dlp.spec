@@ -7,7 +7,7 @@
 %bcond_without tests
 
 Name:           yt-dlp
-Version:        2023.10.07
+Version:        2024.05.27
 Release:        1%{?dist}
 Summary:        A command-line program to download videos from online video platforms
 
@@ -21,6 +21,9 @@ BuildArch:      noarch
 
 BuildRequires:  python3-devel
 
+# Needed for %%prep
+BuildRequires:  tomcli
+
 %if %{with tests}
 # Needed for %%check
 BuildRequires:  %{py3_dist pytest}
@@ -29,6 +32,9 @@ BuildRequires:  %{py3_dist pytest}
 # Needed for docs
 BuildRequires:  pandoc
 BuildRequires:  make
+Obsoletes:          youtube-dl <= 2023.08.04
+Provides:           youtube-dl = 2023.08.04
+Conflicts:          youtube-dl
 
 # ffmpeg-free is now available in Fedora.
 Recommends:     /usr/bin/ffmpeg
@@ -76,7 +82,7 @@ Fish command line completion support for %{name}.
 # Remove unnecessary shebangs
 find -type f ! -executable -name '*.py' -print -exec sed -i -e '1{\@^#!.*@d}' '{}' +
 # Relax version constraints
-sed -i 's@^\(requests\|urllib3\|websockets\)>=.*@\1@' requirements.txt
+tomcli-set pyproject.toml lists replace project.dependencies '(requests|urllib3|websockets)>=.*' '\1'
 
 %generate_buildrequires
 %pyproject_buildrequires -r
@@ -98,6 +104,11 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 %pytest -k "not download"
 %endif
 
+%post
+ln -s /usr/bin/yt-dlp /usr/bin/youtube-dl
+%postun
+rm -f /usr/bin/youtube-dl
+
 %files -f %{pyproject_files}
 %{_bindir}/%{name}
 %{_mandir}/man1/%{name}.1*
@@ -114,6 +125,24 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 %{fish_completions_dir}/%{name}.fish
 
 %changelog
+* Wed May 29 2024 Mikel Olasagasti Uranga <mikel@olasagasti.info> - 2024.05.27-1
+- Update to 2024.05.27. Fixes rhbz#2283578.
+
+* Mon May 27 2024 Mikel Olasagasti Uranga <mikel@olasagasti.info> - 2024.05.26-1
+- Update to 2024.05.26. Fixes rhbz#2274266.
+
+* Wed Apr 10 2024 Maxwell G <maxwell@gtmx.me> - 2024.04.09-1
+- Update to 2024.04.09.
+
+* Wed Mar 13 2024 Maxwell G <maxwell@gtmx.me> - 2024.03.10-1
+- Update to 2024.03.10. Fixes rhbz#2268944.
+
+* Sat Jan 27 2024 Fedora Release Engineering <releng@fedoraproject.org> - 2023.12.30-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_40_Mass_Rebuild
+
+* Wed Jan 3 2024 Maxwell G <maxwell@gtmx.me> - 2023.12.30-1
+- Update to 2023.12.30. Fixes rhbz#2244200.
+
 * Wed Oct 11 2023 Marcus Müller <marcus_fedora@baseband.digital> - 2023.10.07-1
 - Update to 2023.10.07.
 - Fixes rhbz#2243274
