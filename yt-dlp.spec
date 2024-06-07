@@ -8,7 +8,7 @@
 
 Name:           yt-dlp
 Version:        2024.05.27
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        A command-line program to download videos from online video platforms
 
 License:        Unlicense
