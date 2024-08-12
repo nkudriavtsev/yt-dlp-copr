@@ -79,7 +79,8 @@ Fish command line completion support for %{name}.
 # Remove unnecessary shebangs
 find -type f ! -executable -name '*.py' -print -exec sed -i -e '1{\@^#!.*@d}' '{}' +
 # Relax version constraints
-tomcli-set pyproject.toml lists replace project.dependencies '(requests|urllib3|websockets)>=.*' '\1'
+tomcli-set pyproject.toml lists replace project.dependencies \
+    '(requests|urllib3|websockets)>=.*' '\1'
 
 %generate_buildrequires
 %pyproject_buildrequires -r
