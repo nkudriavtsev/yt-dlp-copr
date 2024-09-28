@@ -7,7 +7,7 @@
 %bcond_without tests
 
 Name:           yt-dlp
-Version:        2024.08.06
+Version:        2024.09.27
 Release:        1%{?dist}
 Summary:        A command-line program to download videos from online video platforms
 
@@ -16,6 +16,11 @@ URL:            https://github.com/%{name}/%{name}
 Source:         %{url}/archive/%{version}/%{name}-%{version}.tar.gz
 # License of the specfile
 Source:         yt-dlp.spec.license
+
+# https://github.com/yt-dlp/yt-dlp/commit/6f9e6537434562d513d0c9b68ced8a61ade94a64
+# [rh:websockets] Upgrade websockets to 13.0 (#10815)
+# Revert this patch for compatibility with older Fedora versions
+Patch1000:      websockets-13.patch
 
 BuildArch:      noarch
 
@@ -74,7 +79,11 @@ Supplements:    (%{name} and fish)
 Fish command line completion support for %{name}.
 
 %prep
-%autosetup
+%autosetup -N
+%if %{defined fedora} && %{fedora} <= 41
+# Revert patch for compatibility with older websockets
+%patch -P1000 -p1 -R
+%endif
 
 # Remove unnecessary shebangs
 find -type f ! -executable -name '*.py' -print -exec sed -i -e '1{\@^#!.*@d}' '{}' +
@@ -118,6 +127,9 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 %{fish_completions_dir}/%{name}.fish
 
 %changelog
+* Sat Sep 28 2024 Maxwell G <maxwell@gtmx.me> - 2024.09.27-1
+- Update to 2024.09.27.
+
 * Mon Aug 12 2024 Maxwell G <maxwell@gtmx.me> - 2024.08.06-1
 - Update to 2024.08.06. Fixes rhbz#2303069.
 
