@@ -36,6 +36,8 @@ BuildRequires:  %{py3_dist pytest}
 BuildRequires:  pandoc
 BuildRequires:  make
 
+Requires:       yt-dlp+default = %{?epoch:%{epoch}:}%{version}-%{release}
+
 # ffmpeg-free is now available in Fedora.
 Recommends:     /usr/bin/ffmpeg
 Recommends:     /usr/bin/ffprobe
@@ -88,7 +90,7 @@ Fish command line completion support for %{name}.
 find -type f ! -executable -name '*.py' -print -exec sed -i -e '1{\@^#!.*@d}' '{}' +
 
 %generate_buildrequires
-%pyproject_buildrequires -r
+%pyproject_buildrequires -x default,secretstorage
 
 %build
 # Docs and shell completions
@@ -121,6 +123,8 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 
 %files fish-completion
 %{fish_completions_dir}/%{name}.fish
+
+%pyproject_extras_subpkg -n yt-dlp default secretstorage
 
 %changelog
 %autochangelog
