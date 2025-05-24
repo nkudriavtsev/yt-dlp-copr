@@ -7,7 +7,7 @@
 %bcond_without tests
 
 Name:           yt-dlp
-Version:        2025.04.30
+Version:        2025.05.22
 Release:        %autorelease
 Summary:        A command-line program to download videos from online video platforms
 
