@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: Fedora Project Authors
 # SPDX-FileCopyrightText: 2022 Maxwell G <gotmax@e.email>
-# See %%{name}.spec.license for the full license text.
+# See yt-dlp.spec.license for the full license text.
 
 %bcond_without tests
 
@@ -12,8 +12,8 @@ Release:        %autorelease
 Summary:        A command-line program to download videos from online video platforms
 
 License:        Unlicense
-URL:            https://github.com/%{name}/%{name}
-Source:         %{url}/archive/%{version}/%{name}-%{version}.tar.gz
+URL:            https://github.com/yt-dlp/yt-dlp
+Source:         %{url}/archive/%{version}/yt-dlp-%{version}.tar.gz
 # License of the specfile
 Source:         yt-dlp.spec.license
 
@@ -52,31 +52,31 @@ additional features and fixes.}
 %description %{_description}
 
 %package bash-completion
-Summary:        Bash completion for %{name}
-Requires:       %{name} = %{version}-%{release}
+Summary:        Bash completion for yt-dlp
+Requires:       yt-dlp = %{version}-%{release}
 Requires:       bash-completion
-Supplements:    (%{name} and bash-completion)
+Supplements:    (yt-dlp and bash-completion)
 
 %description bash-completion
-Bash command line completion support for %{name}.
+Bash command line completion support for yt-dlp.
 
 %package zsh-completion
-Summary:        Zsh completion for %{name}
-Requires:       %{name} = %{version}-%{release}
+Summary:        Zsh completion for yt-dlp
+Requires:       yt-dlp = %{version}-%{release}
 Requires:       zsh
-Supplements:    (%{name} and zsh)
+Supplements:    (yt-dlp and zsh)
 
 %description zsh-completion
-Zsh command line completion support for %{name}.
+Zsh command line completion support for yt-dlp.
 
 %package fish-completion
-Summary:        Fish completion for %{name}
-Requires:       %{name} = %{version}-%{release}
+Summary:        Fish completion for yt-dlp
+Requires:       yt-dlp = %{version}-%{release}
 Requires:       fish
-Supplements:    (%{name} and fish)
+Supplements:    (yt-dlp and fish)
 
 %description fish-completion
-Fish command line completion support for %{name}.
+Fish command line completion support for yt-dlp.
 
 %prep
 %autosetup -N
@@ -109,19 +109,19 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 %endif
 
 %files -f %{pyproject_files}
-%{_bindir}/%{name}
-%{_mandir}/man1/%{name}.1*
+%{_bindir}/yt-dlp
+%{_mandir}/man1/yt-dlp.1*
 %doc README.md
 %license LICENSE
 
 %files bash-completion
-%{bash_completions_dir}/%{name}
+%{bash_completions_dir}/yt-dlp
 
 %files zsh-completion
-%{zsh_completions_dir}/_%{name}
+%{zsh_completions_dir}/_yt-dlp
 
 %files fish-completion
-%{fish_completions_dir}/%{name}.fish
+%{fish_completions_dir}/yt-dlp.fish
 
 %pyproject_extras_subpkg -n yt-dlp default secretstorage
 
