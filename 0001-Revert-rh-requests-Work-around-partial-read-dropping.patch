@@ -1,0 +1,76 @@
+From 25a24a09dcef000493a7a5ac395b0ef58510bab8 Mon Sep 17 00:00:00 2001
+From: Mikel Olasagasti Uranga <mikel@olasagasti.info>
+Date: Wed, 23 Jul 2025 23:51:13 +0200
+Subject: [PATCH] Revert "[rh:requests] Work around partial read dropping data
+ (#13599)"
+
+This reverts commit c2ff2dbaec7929015373fe002e9bd4849931a4ce.
+
+Signed-off-by: Mikel Olasagasti Uranga <mikel@olasagasti.info>
+---
+ test/test_networking.py        | 17 +++++------------
+ yt_dlp/networking/_requests.py |  6 ------
+ 2 files changed, 5 insertions(+), 18 deletions(-)
+
+diff --git a/test/test_networking.py b/test/test_networking.py
+index afdd0c7aa..2f441fced 100644
+--- a/test/test_networking.py
++++ b/test/test_networking.py
+@@ -22,6 +22,7 @@
+ import tempfile
+ import threading
+ import time
++import urllib.error
+ import urllib.request
+ import warnings
+ import zlib
+@@ -222,7 +223,10 @@ def do_GET(self):
+                 if encoding == 'br' and brotli:
+                     payload = brotli.compress(payload)
+                 elif encoding == 'gzip':
+-                    payload = gzip.compress(payload, mtime=0)
++                    buf = io.BytesIO()
++                    with gzip.GzipFile(fileobj=buf, mode='wb') as f:
++                        f.write(payload)
++                    payload = buf.getvalue()
+                 elif encoding == 'deflate':
+                     payload = zlib.compress(payload)
+                 elif encoding == 'unsupported':
+@@ -725,17 +729,6 @@ def test_keep_header_casing(self, handler):
+ 
+             assert 'X-test-heaDer: test' in res
+ 
+-    def test_partial_read_then_full_read(self, handler):
+-        with handler() as rh:
+-            for encoding in ('', 'gzip', 'deflate'):
+-                res = validate_and_send(rh, Request(
+-                    f'http://127.0.0.1:{self.http_port}/content-encoding',
+-                    headers={'ytdl-encoding': encoding}))
+-                assert res.headers.get('Content-Encoding') == encoding
+-                assert res.read(6) == b'<html>'
+-                assert res.read(0) == b''
+-                assert res.read() == b'<video src="/vid.mp4" /></html>'
+-
+ 
+ @pytest.mark.parametrize('handler', ['Urllib', 'Requests', 'CurlCFFI'], indirect=True)
+ class TestClientCertificate:
+diff --git a/yt_dlp/networking/_requests.py b/yt_dlp/networking/_requests.py
+index 6582038fc..60c5b04f3 100644
+--- a/yt_dlp/networking/_requests.py
++++ b/yt_dlp/networking/_requests.py
+@@ -140,12 +140,6 @@ def __init__(self, res: requests.models.Response):
+ 
+     def read(self, amt: int | None = None):
+         try:
+-            # Work around issue with `.read(amt)` then `.read()`
+-            # See: https://github.com/urllib3/urllib3/issues/3636
+-            if amt is None:
+-                # Python 3.9 preallocates the whole read buffer, read in chunks
+-                read_chunk = functools.partial(self.fp.read, 1 << 20, decode_content=True)
+-                return b''.join(iter(read_chunk, b''))
+             # Interact with urllib3 response directly.
+             return self.fp.read(amt, decode_content=True)
+ 
+-- 
+2.50.1
+
