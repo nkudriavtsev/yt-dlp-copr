@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: Fedora Project Authors
 # SPDX-FileCopyrightText: 2022 Maxwell G <gotmax@e.email>
-# See yt-dlp.spec.license for the full license text.
+# License text: https://spdx.org/licenses/MIT.html
 
 %bcond_without tests
 
@@ -14,8 +14,6 @@ Summary:        A command-line program to download videos from online video plat
 License:        Unlicense
 URL:            https://github.com/yt-dlp/yt-dlp
 Source:         %{url}/archive/%{version}/yt-dlp-%{version}.tar.gz
-# License of the specfile
-Source:         yt-dlp.spec.license
 
 # https://github.com/yt-dlp/yt-dlp/commit/6f9e6537434562d513d0c9b68ced8a61ade94a64
 # [rh:websockets] Upgrade websockets to 13.0 (#10815)
@@ -54,12 +52,11 @@ Obsoletes:      yt-dlp-bash-completion < 2025.09.26-2
 Obsoletes:      yt-dlp-fish-completion < 2025.09.26-2
 Obsoletes:      yt-dlp-zsh-completion < 2025.09.26-2
 
-%global _description %{expand:
+%description
 yt-dlp is a command-line program to download videos from many different online
 video platforms, such as youtube.com. The project is a fork of youtube-dl with
-additional features and fixes.}
+additional features and fixes.
 
-%description %{_description}
 
 %prep
 %autosetup -N
@@ -72,8 +69,10 @@ additional features and fixes.}
 # Remove unnecessary shebangs
 find -type f ! -executable -name '*.py' -print -exec sed -i -e '1{\@^#!.*@d}' '{}' +
 
+
 %generate_buildrequires
 %pyproject_buildrequires -x default,secretstorage
+
 
 %build
 # Docs and shell completions
@@ -82,14 +81,17 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 # Docs and shell completions are also included in the wheel.
 %pyproject_wheel
 
+
 %install
 %pyproject_install
 %pyproject_save_files yt_dlp
+
 
 %check
 %if %{with tests}
 %pytest -k "not download and not test_verify_cert[Websockets]"
 %endif
+
 
 %files -f %{pyproject_files}
 %doc README.md
@@ -100,7 +102,9 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 %{fish_completions_dir}/yt-dlp.fish
 %{zsh_completions_dir}/_yt-dlp
 
+
 %pyproject_extras_subpkg -n yt-dlp default secretstorage
+
 
 %changelog
 %autochangelog
