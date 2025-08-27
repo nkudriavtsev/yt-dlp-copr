@@ -49,39 +49,17 @@ Recommends:     /usr/bin/ffprobe
 
 Suggests:       python3dist(keyring)
 
+# Remove in Fedora 46
+Obsoletes:      yt-dlp-bash-completion < 2025.09.26-2
+Obsoletes:      yt-dlp-fish-completion < 2025.09.26-2
+Obsoletes:      yt-dlp-zsh-completion < 2025.09.26-2
+
 %global _description %{expand:
 yt-dlp is a command-line program to download videos from many different online
 video platforms, such as youtube.com. The project is a fork of youtube-dl with
 additional features and fixes.}
 
 %description %{_description}
-
-%package bash-completion
-Summary:        Bash completion for yt-dlp
-Requires:       yt-dlp = %{version}-%{release}
-Requires:       bash-completion
-Supplements:    (yt-dlp and bash-completion)
-
-%description bash-completion
-Bash command line completion support for yt-dlp.
-
-%package zsh-completion
-Summary:        Zsh completion for yt-dlp
-Requires:       yt-dlp = %{version}-%{release}
-Requires:       zsh
-Supplements:    (yt-dlp and zsh)
-
-%description zsh-completion
-Zsh command line completion support for yt-dlp.
-
-%package fish-completion
-Summary:        Fish completion for yt-dlp
-Requires:       yt-dlp = %{version}-%{release}
-Requires:       fish
-Supplements:    (yt-dlp and fish)
-
-%description fish-completion
-Fish command line completion support for yt-dlp.
 
 %prep
 %autosetup -N
@@ -114,19 +92,13 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 %endif
 
 %files -f %{pyproject_files}
-%{_bindir}/yt-dlp
-%{_mandir}/man1/yt-dlp.1*
 %doc README.md
 %license LICENSE
-
-%files bash-completion
+%{_bindir}/yt-dlp
+%{_mandir}/man1/yt-dlp.1*
 %{bash_completions_dir}/yt-dlp
-
-%files zsh-completion
-%{zsh_completions_dir}/_yt-dlp
-
-%files fish-completion
 %{fish_completions_dir}/yt-dlp.fish
+%{zsh_completions_dir}/_yt-dlp
 
 %pyproject_extras_subpkg -n yt-dlp default secretstorage
 
