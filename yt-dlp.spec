@@ -13,7 +13,10 @@ Summary:        A command-line program to download videos from online video plat
 
 License:        Unlicense
 URL:            https://github.com/yt-dlp/yt-dlp
-Source:         %{url}/archive/%{version}/yt-dlp-%{version}.tar.gz
+Source0:         %{url}/archive/%{version}/yt-dlp-%{version}.tar.gz
+
+#sets up yt-dlp EJS for youtube
+Source1: yt-dlp.conf
 
 # https://github.com/yt-dlp/yt-dlp/commit/6f9e6537434562d513d0c9b68ced8a61ade94a64
 # [rh:websockets] Upgrade websockets to 13.0 (#10815)
@@ -44,6 +47,9 @@ Requires:       yt-dlp+default = %{?epoch:%{epoch}:}%{version}-%{release}
 # ffmpeg-free is now available in Fedora.
 Recommends:     /usr/bin/ffmpeg
 Recommends:     /usr/bin/ffprobe
+
+# needed for EJS https://github.com/yt-dlp/yt-dlp/wiki/EJS
+Recommends:     nodejs >= 20.0.0
 
 Suggests:       python3dist(keyring)
 
@@ -85,7 +91,7 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 %install
 %pyproject_install
 %pyproject_save_files yt_dlp
-
+cp %{SOURCE1} %{buildroot}/%{_sysconfdir}
 
 %check
 %if %{with tests}
@@ -101,6 +107,7 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 %{bash_completions_dir}/yt-dlp
 %{fish_completions_dir}/yt-dlp.fish
 %{zsh_completions_dir}/_yt-dlp
+%config(noreplace) %{_sysconfdir}/yt-dlp.conf
 
 
 %pyproject_extras_subpkg -n yt-dlp default secretstorage
