@@ -18,6 +18,7 @@ Source:         %{url}/archive/%{version}/yt-dlp-%{version}.tar.gz
 BuildArch:      noarch
 
 BuildRequires:  python3-devel
+BuildRequires:  tomcli
 
 %if %{with tests}
 # Needed for %%check
@@ -55,6 +56,14 @@ additional features and fixes.
 
 %prep
 %autosetup -p1
+
+# TODO: Figure out https://bugzilla.redhat.com/show_bug.cgi?id=2405578
+# Users can configure JS challenges manually for now.
+tomcli set pyproject.toml arrays delitem \
+    project.optional-dependencies.default 'yt-dlp-ejs.*'
+
+# Remove -s from shebang so users can install extra deps or plugins (or yt-dlp-ejs) using pip.
+%undefine _py3_shebang_s
 
 # Remove unnecessary shebangs
 find -type f ! -executable -name '*.py' -print -exec sed -i -e '1{\@^#!.*@d}' '{}' +
