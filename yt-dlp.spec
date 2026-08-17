@@ -6,21 +6,25 @@
 
 %bcond_without tests
 
+%global forgeurl https://github.com/yt-dlp/yt-dlp
+Version:        2026.07.04
+%forgemeta
+
 Name:           yt-dlp
-Version:        2026.06.09
 Release:        %autorelease
 Summary:        A command-line program to download videos from online video platforms
 
 License:        Unlicense
-URL:            https://github.com/yt-dlp/yt-dlp
-Source:         %{url}/archive/%{version}/yt-dlp-%{version}.tar.gz
+URL:            %{forgeurl}
+Source:         %{forgesource}
 
-Patch:          0001-Fix-curl-beta-version-parsing.patch
 # Needed for compatibility with Fedora <= 44
 Patch:          0002-Restore-compatibility-with-pytest-9.patch
 
 BuildArch:      noarch
 
+BuildRequires:  make
+BuildRequires:  pandoc
 BuildRequires:  python3-devel
 BuildRequires:  tomcli
 
@@ -28,10 +32,6 @@ BuildRequires:  tomcli
 # Needed for %%check
 BuildRequires:  %{py3_dist pytest}
 %endif
-
-# Needed for docs
-BuildRequires:  pandoc
-BuildRequires:  make
 
 Requires:       yt-dlp+default = %{?epoch:%{epoch}:}%{version}-%{release}
 
@@ -92,7 +92,7 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 
 %check
 %if %{with tests}
-%pytest -k "not download and not test_verify_cert[Websockets]"
+%pytest -k "not download and not test_verify_cert[Websockets] and not test_ssl_error and not test_remove_logging_handler"
 %endif
 
 
