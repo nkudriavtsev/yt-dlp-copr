@@ -92,6 +92,12 @@ make yt-dlp.1 completion-bash completion-zsh completion-fish
 
 %check
 %if %{with tests}
+# test_ssl_error and test_remove_logging_handler are removed due below errors:
+# FAILED test/test_networking.py::TestHTTPRequestHandler::test_ssl_error[Urllib] - AssertionError: Regex pattern did not match.
+# FAILED test/test_networking.py::TestHTTPRequestHandler::test_ssl_error[Requests] - AssertionError: Regex pattern did not match.
+# FAILED test/test_networking.py::TestRequestHandlerMisc::test_remove_logging_handler[Requests-urllib3] - assert 2 == 1
+# FAILED test/test_networking.py::TestRequestHandlerMisc::test_remove_logging_handler[Websockets-websockets.client] - AssertionError: assert 1 == 0
+# FAILED test/test_networking.py::TestRequestHandlerMisc::test_remove_logging_handler[Websockets-websockets.server] - AssertionError: assert 1 == 0
 %pytest -k "not download and not test_verify_cert[Websockets] and not test_ssl_error and not test_remove_logging_handler"
 %endif
 
