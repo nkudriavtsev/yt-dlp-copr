@@ -22,7 +22,7 @@ Summary:        A command-line program to download videos from online video plat
 
 License:        Unlicense
 URL:            https://github.com/yt-dlp/yt-dlp
-Source0:        %{url}/archive/%{version}/yt-dlp-%{version}.tar.gz
+Source0:        %{url}/archive/refs/tags/%{version}.tar.gz
 Source1:        yt-dlp.conf
 
 # Needed for compatibility with Fedora <= 44
