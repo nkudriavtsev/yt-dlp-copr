@@ -26,7 +26,7 @@ Source0:        %{url}/archive/%{version}/yt-dlp-%{version}.tar.gz
 Source1:        yt-dlp.conf
 
 # Needed for compatibility with Fedora <= 44
-Patch:          0002-Restore-compatibility-with-pytest-9.patch
+%dnl Patch:          0002-Restore-compatibility-with-pytest-9.patch
 
 BuildArch:      noarch
 
@@ -68,7 +68,8 @@ additional features and fixes.
 
 
 %prep
-%autosetup -p1
+%dnl %autosetup -p1
+%autosetup
 # Fedora's python-certify uses system ca-certificate bundle
 sed -i -E 's/(certifi)(>=|==)[0-9]+(\.[0-9]+)*/\1/g' pyproject.toml
 
