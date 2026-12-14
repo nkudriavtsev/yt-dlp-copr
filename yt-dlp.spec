@@ -16,7 +16,7 @@
 
 
 Name:           yt-dlp
-Version:        2026.12.06
+Version:        2026.12.12
 Release:        %autorelease
 Summary:        A command-line program to download videos from online video platforms
 
